@@ -171,3 +171,5 @@ Built for demonstration/educational purposes. Use and modify freely.
 <video controls src="Video Project 5-1.mp4" title="Video"></video>
 
 [def]: <Screenshot 2026-07-30 234629.png>
+
+<video controls src="cv anlaizer.mp4" title="vifro\\\"></video>
