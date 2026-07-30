@@ -1,0 +1,8 @@
+{
+  "rubric_version": "1.0.0",
+  "rules": [
+    {"id": "tb_dc01", "category": "dashboard_complexity", "severity": "Major", "text": "Dashboards built with basic bar charts only without calculated fields, parameters, or interactive actions demonstrate limited Tableau capability."},
+    {"id": "tb_vq01", "category": "visualization_quality", "severity": "Minor", "text": "Effective color visual hierarchy, scannable layouts, tooltips, and clear chart annotations elevate data storytelling."},
+    {"id": "tb_pc01", "category": "publish_consistency", "severity": "Minor", "text": "Regular publications on Tableau Public demonstrate continuous practice and data analytics engagement."}
+  ]
+}

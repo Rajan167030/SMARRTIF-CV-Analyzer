@@ -1,0 +1,8 @@
+{
+  "rubric_version": "1.0.0",
+  "rules": [
+    {"id": "pb_rs01", "category": "report_structure", "severity": "Major", "text": "Reports utilizing Star Schema data modeling and DAX measures score higher than flat single-table imports."},
+    {"id": "pb_wa01", "category": "workspace_activity", "severity": "Minor", "text": "Active Power BI service workspace publishing and scheduled data refresh setup indicate enterprise BI experience."},
+    {"id": "pb_vq01", "category": "visualization_quality", "severity": "Minor", "text": "Custom theme usage, cross-filtering, and executive summary cards enhance report usability."}
+  ]
+}

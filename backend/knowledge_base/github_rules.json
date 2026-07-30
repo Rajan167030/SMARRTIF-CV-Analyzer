@@ -1,0 +1,20 @@
+{
+  "rubric_version": "1.0.0",
+  "rules": [
+    {"id": "gh_rq01", "category": "repo_quality", "severity": "Major", "text": "Repositories lacking a comprehensive README file (explaining project purpose, installation steps, tech stack, and usage examples) score poorly because technical reviewers cannot quickly understand or evaluate the project's scope and architecture."},
+    {"id": "gh_rq02", "category": "repo_quality", "severity": "Minor", "text": "A well-structured repository with clear directory layout (e.g. src/, tests/, docs/, configuration files) and a clean .gitignore signals production-ready engineering standards and discipline."},
+    {"id": "gh_rq03", "category": "repo_quality", "severity": "Minor", "text": "Including automated tests, CI/CD pipeline configurations (e.g., GitHub Actions workflows), and code quality checks demonstrates mature software engineering practices beyond writing simple scripts."},
+    {"id": "gh_rq04", "category": "repo_quality", "severity": "Minor", "text": "Repositories with live demo links, deployment badges, or hosted API endpoints allow recruiters and technical screeners to immediately verify that the application actually runs and delivers value."},
+
+    {"id": "gh_ca01", "category": "commit_activity", "severity": "Major", "text": "A continuous, consistent commit history over several months or years indicates genuine ongoing software engineering activity, whereas single mass commits of finished projects suggest copied code or sporadic effort."},
+    {"id": "gh_ca02", "category": "commit_activity", "severity": "Minor", "text": "Descriptive, imperative commit messages (e.g. 'Add JWT authentication filter' vs 'update file' or 'fix stuff') demonstrate clear developer communication and version control hygiene."},
+    {"id": "gh_ca03", "category": "commit_activity", "severity": "Minor", "text": "Recent activity within the last 3-6 months indicates active skill maintenance and relevant tech stack currency compared to profiles dormant for over a year."},
+
+    {"id": "gh_cd01", "category": "code_diversity", "severity": "Minor", "text": "Demonstrating mastery across multiple programming languages, framework ecosystems, or domain spaces (e.g., frontend web, backend APIs, data pipelines, cloud DevOps) signals high technical adaptability."},
+    {"id": "gh_cd02", "category": "code_diversity", "severity": "Minor", "text": "Pinned repositories that highlight distinct, non-trivial applications (rather than tutorial boilerplate or minor utility scripts) showcase the candidate's core technical strengths effectively."},
+
+    {"id": "gh_rf01", "category": "red_flags", "severity": "Critical", "text": "A profile containing exclusively forked repositories with zero original public commits or contributions indicates a lack of verifiable original software engineering output."},
+    {"id": "gh_rf02", "category": "red_flags", "severity": "Major", "text": "Leaked API keys, secrets, database credentials, or environment files (.env) committed to public repositories represent severe security carelessness and compliance red flags."},
+    {"id": "gh_rf03", "category": "red_flags", "severity": "Major", "text": "Abandoned repositories with broken code, unhandled issue backlogs, or incomplete tutorial clones without custom modifications lower reviewer confidence in candidate project ownership."}
+  ]
+}

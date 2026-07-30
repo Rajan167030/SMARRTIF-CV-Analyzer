@@ -1,0 +1,13 @@
+{
+  "rubric_version": "1.0.0",
+  "rules": [
+    {"id": "li_hq01", "category": "headline_quality", "severity": "Major", "text": "A vague headline like 'Student at XYZ' or 'Looking for opportunities' lacks keyword density and value proposition compared to a targeted headline listing core role, tech stack, and specialty."},
+    {"id": "li_hq02", "category": "headline_quality", "severity": "Minor", "text": "Headlines mirroring current industry job titles and core competencies rank significantly higher in recruiter search filters."},
+    {"id": "li_sc01", "category": "summary_completeness", "severity": "Major", "text": "An empty or 1-sentence 'About' section misses the opportunity to establish professional identity, key achievements, and core domain expertise."},
+    {"id": "li_sc02", "category": "summary_completeness", "severity": "Minor", "text": "A well-crafted summary includes 3-4 structured paragraphs detailing background, top technical skills, career highlights, and contact preference."},
+    {"id": "li_ed01", "category": "experience_detail", "severity": "Major", "text": "Listing job titles and company names without bullet points or descriptions prevents ATS LinkedIn parsers and recruiters from verifying real responsibilities and impact."},
+    {"id": "li_ed02", "category": "experience_detail", "severity": "Minor", "text": "Including media attachments, project links, or skill tags under individual position entries increases candidate credibility."},
+    {"id": "li_rf01", "category": "red_flags", "severity": "Critical", "text": "Discrepancies in employment dates or job titles between LinkedIn export and formal resume raise immediate verification red flags for background checks."},
+    {"id": "li_rf02", "category": "red_flags", "severity": "Major", "text": "Incomplete profile setup with missing education, skill endorsements, or industry location deprioritizes candidate visibility."}
+  ]
+}
