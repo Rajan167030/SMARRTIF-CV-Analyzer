@@ -4,6 +4,14 @@ A production-grade Retrieval-Augmented Generation (RAG) multi-platform evaluatio
 
 ![alt text](<Screenshot 2026-07-30 234629-1.png>)
 
+<img width="1580" height="828" alt="Screenshot 2026-07-31 011549" src="https://github.com/user-attachments/assets/c6a37a5d-66f3-48b4-8e3b-00db625b18b6" />
+<img width="1359" height="853" alt="Screenshot 2026-07-31 011603" src="https://github.com/user-attachments/assets/2298cf07-0b49-49f0-8465-67580944c9ca" />
+<img width="1563" height="815" alt="Screenshot 2026-07-31 011620" src="https://github.com/user-attachments/assets/c2edfb63-d887-47a1-beef-17249aa23a50" />
+<img width="1514" height="867" alt="Screenshot 2026-07-31 011727" src="https://github.com/user-attachments/assets/18cd6131-e297-4e02-b306-36c905585906" />
+
+<img width="1472" height="803" alt="Screenshot 2026-07-31 011747" src="https://github.com/user-attachments/assets/c4fe976d-bbb0-4e91-81bb-7909b820d90d" />
+
+
 - **Frontend:** Responsive 5-Step Intake Wizard with visual progress circles, state persistence across back/forward navigation, and real-time multi-stage animated processing pipeline.
 - **Backend:** Python (Flask) + TF-IDF RAG vector retrieval over 100+ domain screening guidelines + Groq LLM orchestration (`llama-3.3-70b-versatile`).
 - **Score Aggregation & Skill Gaps:** Dynamic weight normalization across connected exhibits, detailed flaw flagging with rule citations, and a recommendation engine mapping skill gaps to SMARRTIF training pathways.
