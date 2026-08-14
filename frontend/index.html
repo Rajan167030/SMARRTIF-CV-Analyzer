@@ -1,335 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMARRTIF CV Analyzer — Evaluation Desk</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARRTIF CV Analyzer</title>
+  <meta name="description" content="AI-powered multi-platform candidate screening — Resume, GitHub, LinkedIn, Tableau & Power BI scored like a real recruiter would, plus live job matching.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="landing">
 
-<div class="desk">
+    <!-- ── Nav ── -->
+    <nav class="landing-nav">
+      <div class="landing-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        SMARRTIF
+      </div>
+      <a href="#get-started" class="btn btn-primary btn-sm">Get Started</a>
+    </nav>
 
-  <!-- ===================== HEADER ===================== -->
-  <header class="letterhead">
-    <div class="letterhead__mark">⌘</div>
-    <div class="letterhead__text">
-      <h1>SMARRTIF CV Analyzer</h1>
-      <p>Multi-platform candidate evaluation suite (Resume, GitHub, LinkedIn, Tableau, Power BI).</p>
-    </div>
-    <div class="letterhead__case" id="caseNumber">CASE No. ------</div>
-  </header>
+    <!-- ── Hero ── -->
+    <section class="landing-hero">
+      <div class="landing-hero-badge">✨ AI-Powered Multi-Platform Screening</div>
+      <h1>Know exactly where your <span class="gradient-text">resume</span> stands</h1>
+      <p class="landing-hero-sub">
+        SMARRTIF scores your Resume, GitHub, LinkedIn, Tableau &amp; Power BI profiles against real hiring
+        rubrics — then matches you with live job openings scraped from the web, in real time.
+      </p>
+      <div class="landing-hero-cta">
+        <a href="#get-started" class="btn btn-primary">Analyze My Resume →</a>
+        <a href="#features" class="btn btn-outline">See how it works</a>
+      </div>
+      <div class="landing-hero-stats">
+        <div><strong>5</strong><span>Platforms Scored</span></div>
+        <div><strong>100+</strong><span>Screening Rules</span></div>
+        <div><strong>Live</strong><span>Job Matching</span></div>
+      </div>
+    </section>
 
-  <!-- ===================== INTAKE / STEP-BY-STEP WIZARD ===================== -->
-  <section class="folder" id="intakeFolder">
-    <div class="folder__tab">CANDIDATE INTAKE WIZARD</div>
-    <div class="folder__body">
+    <!-- ── Features ── -->
+    <section class="landing-features" id="features">
+      <h2>Everything a hiring pipeline needs</h2>
+      <p class="landing-section-sub">One platform for candidates to get evaluated and recruiters to find the right fit.</p>
 
-      <!-- 5-Step Progress Indicator -->
-      <div class="wizard-progress" id="wizardProgress">
-        <div class="wizard-progress__line"></div>
-        <div class="wizard-progress__step" id="pStep1" data-step="1">
-          <div class="progress-circle">1</div>
-          <span class="progress-label">RESUME</span>
+      <div class="landing-feature-grid">
+        <div class="landing-feature-card">
+          <div class="landing-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <h3>Multi-Platform Scoring</h3>
+          <p>Resume, GitHub, LinkedIn, Tableau &amp; Power BI — each evaluated by AI against 100+ real screening guidelines, not generic keyword matching.</p>
         </div>
-        <div class="wizard-progress__step" id="pStep2" data-step="2">
-          <div class="progress-circle">2</div>
-          <span class="progress-label">GITHUB</span>
+        <div class="landing-feature-card">
+          <div class="landing-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <h3>Live Job Matching</h3>
+          <p>Open roles are scraped from the web in real time based on your detected skills — never a stale database of expired postings.</p>
         </div>
-        <div class="wizard-progress__step" id="pStep3" data-step="3">
-          <div class="progress-circle">3</div>
-          <span class="progress-label">LINKEDIN</span>
+        <div class="landing-feature-card">
+          <div class="landing-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>AI Resume Builder</h3>
+          <p>Generate a polished, ATS-optimized resume from your extracted profile in seconds — pick a template or clone the style of a reference layout.</p>
         </div>
-        <div class="wizard-progress__step" id="pStep4" data-step="4">
-          <div class="progress-circle">4</div>
-          <span class="progress-label">TABLEAU</span>
+        <div class="landing-feature-card">
+          <div class="landing-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Recruiter Candidate Search</h3>
+          <p>Semantic search over saved candidate profiles — paste a job description and instantly surface the closest-matching people.</p>
         </div>
-        <div class="wizard-progress__step" id="pStep5" data-step="5">
-          <div class="progress-circle">5</div>
-          <span class="progress-label">POWER BI</span>
+        <div class="landing-feature-card">
+          <div class="landing-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>Skill Gap Analysis</h3>
+          <p>Personalized, evidence-based recommendations mapping exactly what's missing between your profile and your target role.</p>
+        </div>
+        <div class="landing-feature-card">
+          <div class="landing-feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
+          <h3>Side-by-Side Comparison</h3>
+          <p>Compare two candidates' resumes or GitHub profiles head-to-head across every scoring dimension for faster hiring decisions.</p>
         </div>
       </div>
+    </section>
 
-      <!-- WIZARD STEP SCREENS -->
-      <div class="wizard-steps-container">
-
-        <!-- STEP 1: PDF Resume (REQUIRED) -->
-        <div class="wizard-step" id="stepScreen1">
-          <div class="step-badge step-badge--required">REQUIRED</div>
-          <h2 class="step-title">Step 1 of 5 — PDF Resume</h2>
-          <p class="step-description">Upload candidate's resume in PDF format to audit work experience, ATS layout structure, and key competencies.</p>
-
-          <div class="connector-card connector-card--primary" id="cardResume">
-            <div class="connector-card__header">
-              <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span class="platform-title">PDF Resume</span>
-              <span class="status-chip status-chip--unconnected" id="chipResume">Not connected</span>
-            </div>
-            <div class="connector-card__body">
-              <div class="exhibit-dropzone" id="dropzoneResume">
-                <input type="file" id="fileResume" accept="application/pdf" hidden>
-                <div class="paperclip-watermark">
-                  <svg viewBox="0 0 24 48" width="18" height="36">
-                    <path d="M12 2 C6 2 2 6 2 12 L2 34 C2 41 7 46 14 46 C21 46 25 41 25 34 L25 10 C25 6 22 3 18 3 C14 3 11 6 11 10 L11 32 C11 34 12.5 35 14 35 C15.5 35 17 34 17 32 L17 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <p class="dropzone__title">Attach PDF Exhibit</p>
-                <button class="btn btn--sm btn--secondary" id="browseResumeBtn" type="button">Select File</button>
-              </div>
-              <div class="filepill" id="pillResume" hidden>
-                <span class="filepill__name" id="nameResume">resume.pdf</span>
-                <button class="filepill__remove" id="removeResume" type="button">✕</button>
-              </div>
-            </div>
-          </div>
+    <!-- ── How it works ── -->
+    <section class="landing-steps">
+      <h2>Three steps to your score</h2>
+      <div class="landing-steps-grid">
+        <div class="landing-step">
+          <div class="landing-step-num">1</div>
+          <h3>Tell us who you are</h3>
+          <p>Enter your name and pick candidate or recruiter — no password, no account setup.</p>
         </div>
-
-        <!-- STEP 2: GitHub Profile (REQUIRED) -->
-        <div class="wizard-step" id="stepScreen2" hidden>
-          <div class="step-badge step-badge--required">REQUIRED</div>
-          <h2 class="step-title">Step 2 of 5 — GitHub Profile</h2>
-          <p class="step-description">Connect GitHub profile to evaluate public repository quality, commit frequency, and code architecture.</p>
-
-          <div class="connector-card connector-card--primary" id="cardGithub">
-            <div class="connector-card__header">
-              <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              <span class="platform-title">GitHub Portfolio</span>
-              <span class="status-chip status-chip--unconnected" id="chipGithub">Not connected</span>
-            </div>
-            <div class="connector-card__body">
-              <button class="btn btn--connect" id="btnGithubOAuth" type="button">Connect with GitHub (OAuth)</button>
-              <div class="divider-or"><span>OR ENTER MANUALLY</span></div>
-              <div class="input-stack">
-                <label class="input-label input-label--sm">GitHub Username</label>
-                <input type="text" id="inputGithub" class="text-input text-input--sm" placeholder="e.g. torvalds" autocomplete="off">
-              </div>
-              <div id="githubPreview" class="platform-preview" hidden>
-                <img id="githubAvatar" src="" alt="" class="platform-preview__avatar">
-                <div class="platform-preview__info">
-                  <span id="githubPreviewName" class="platform-preview__name"></span>
-                  <span id="githubPreviewRepos" class="platform-preview__sub"></span>
-                </div>
-                <span class="platform-preview__badge">✓ Verified</span>
-              </div>
-            </div>
-          </div>
+        <div class="landing-step">
+          <div class="landing-step-num">2</div>
+          <h3>Connect your platforms</h3>
+          <p>Upload your resume and optionally link GitHub, LinkedIn, Tableau, or Power BI.</p>
         </div>
-
-        <!-- STEP 3: LinkedIn Export (OPTIONAL) -->
-        <div class="wizard-step" id="stepScreen3" hidden>
-          <div class="step-badge step-badge--optional">OPTIONAL</div>
-          <h2 class="step-title">Step 3 of 5 — LinkedIn Export</h2>
-          <p class="step-description">Upload a PDF export of candidate's LinkedIn profile to cross-reference career progression and headline signals.</p>
-
-          <div class="connector-card connector-card--secondary" id="cardLinkedin">
-            <div class="connector-card__header">
-              <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              <span class="platform-title">LinkedIn Export</span>
-              <span class="status-chip status-chip--unconnected" id="chipLinkedin">Not connected</span>
-            </div>
-            <div class="connector-card__body">
-              <div class="exhibit-dropzone" id="dropzoneLinkedin">
-                <input type="file" id="fileLinkedin" accept="application/pdf" hidden>
-                <p class="dropzone__title">Upload Profile PDF</p>
-                <button class="btn btn--sm btn--secondary" id="browseLinkedinBtn" type="button">Select PDF</button>
-              </div>
-              <div class="filepill" id="pillLinkedin" hidden>
-                <span class="filepill__name" id="nameLinkedin">linkedin_profile.pdf</span>
-                <button class="filepill__remove" id="removeLinkedin" type="button">✕</button>
-              </div>
-              <button class="help-link" id="helpLinkedinBtn" type="button">How do I export this?</button>
-              <div class="help-box" id="helpLinkedinBox" hidden>
-                1. Open your LinkedIn Profile page.<br>
-                2. Click <strong>More</strong> near your header -> select <strong>Save to PDF</strong>.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 4: Tableau Public (OPTIONAL) -->
-        <div class="wizard-step" id="stepScreen4" hidden>
-          <div class="step-badge step-badge--optional">OPTIONAL</div>
-          <h2 class="step-title">Step 4 of 5 — Tableau Public</h2>
-          <p class="step-description">Provide candidate's Tableau Public username or profile URL to evaluate data visualization portfolio and vizzes.</p>
-
-          <div class="connector-card connector-card--secondary" id="cardTableau">
-            <div class="connector-card__header">
-              <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              <span class="platform-title">Tableau Public</span>
-              <span class="status-chip status-chip--unconnected" id="chipTableau">Not connected</span>
-            </div>
-            <div class="connector-card__body">
-              <div class="input-stack">
-                <label class="input-label input-label--sm">Tableau Public Username</label>
-                <input type="text" id="inputTableau" class="text-input text-input--sm" placeholder="e.g. VizArtist2024" autocomplete="off">
-              </div>
-              <div id="tableauPreview" class="platform-preview" hidden>
-                <div class="platform-preview__info">
-                  <span id="tableauPreviewName" class="platform-preview__name"></span>
-                  <span id="tableauPreviewVizzes" class="platform-preview__sub"></span>
-                </div>
-                <span class="platform-preview__badge">✓ Found</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 5: Power BI Service (OPTIONAL) -->
-        <div class="wizard-step" id="stepScreen5" hidden>
-          <div class="step-badge step-badge--optional">OPTIONAL</div>
-          <h2 class="step-title">Step 5 of 5 — Power BI Service</h2>
-          <p class="step-description">Connect Power BI account or declare workspace details to audit DAX complexity, KPIs, and reporting standards.</p>
-
-          <div class="connector-card connector-card--secondary" id="cardPowerbi">
-            <div class="connector-card__header">
-              <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span class="platform-title">Power BI <span class="tag-beta">BETA</span></span>
-              <span class="status-chip status-chip--unconnected" id="chipPowerbi">Not connected</span>
-            </div>
-            <div class="connector-card__body">
-              <button class="btn btn--connect" id="btnPowerbiOAuth" type="button">Connect with Power BI (OAuth)</button>
-              <div class="divider-or"><span>OR DECLARE WORKSPACE MANUALLY</span></div>
-              <p class="input-label" style="font-size:0.72rem;color:#888;margin-bottom:6px;">Self-declared portfolio — AI evaluates against Power BI best practices</p>
-              <div class="input-stack">
-                <label class="input-label input-label--sm">Workspace / Portfolio Name</label>
-                <input type="text" id="inputPowerbi" class="text-input text-input--sm" placeholder="e.g. Sales Analytics Workspace" autocomplete="off">
-              </div>
-              <div class="input-stack" style="margin-top:6px;">
-                <label class="input-label input-label--sm">Report Names (comma-separated)</label>
-                <input type="text" id="inputPowerbiReports" class="text-input text-input--sm" placeholder="e.g. Revenue Dashboard, Churn Tracker">
-              </div>
-              <div class="input-stack" style="margin-top:6px;">
-                <label class="input-label input-label--sm">KPIs Tracked</label>
-                <input type="text" id="inputPowerbiKpis" class="text-input text-input--sm" placeholder="e.g. MRR, NPS, DAU, Churn Rate">
-              </div>
-              <div class="input-stack" style="margin-top:6px;">
-                <label class="input-label input-label--sm">Data Sources</label>
-                <input type="text" id="inputPowerbiSources" class="text-input text-input--sm" placeholder="e.g. SQL Server, SharePoint, Excel">
-              </div>
-              <div class="input-stack" style="margin-top:6px;">
-                <label class="input-label input-label--sm">DAX Complexity Level</label>
-                <select id="inputPowerbiDax" class="text-input text-input--sm">
-                  <option value="none">None — no DAX used</option>
-                  <option value="basic">Basic (SUM, COUNT, FILTER)</option>
-                  <option value="intermediate" selected>Intermediate (CALCULATE, time intelligence)</option>
-                  <option value="advanced">Advanced (RANKX, iterators, complex measures)</option>
-                  <option value="expert">Expert (optimization, complex many-to-many models)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Collapsible Job Keyword Matcher Strip -->
-      <details class="job-strip">
-        <summary class="job-strip__summary">Target this analysis to a specific job description (Optional)</summary>
-        <div class="job-strip__body">
-          <div class="input-group">
-            <label for="targetRole" class="input-label">Target Job Title</label>
-            <input type="text" id="targetRole" class="text-input" placeholder="e.g. Senior Backend Engineer / Data Scientist">
-          </div>
-          <div class="input-group">
-            <label for="jobDescription" class="input-label">Job Description Text</label>
-            <textarea id="jobDescription" class="text-area" rows="3" placeholder="Paste target job posting here for real-time keyword gap scoring..."></textarea>
-          </div>
-        </div>
-      </details>
-
-      <!-- Wizard Navigation Action Bar -->
-      <div class="wizard-nav">
-        <div class="wizard-nav__left">
-          <button class="btn btn--back" id="wizardBackBtn" type="button" style="display:none;">← Back</button>
-          <button class="btn btn--skip" id="wizardSkipBtn" type="button" style="display:none;">Skip this step</button>
-        </div>
-        <div class="wizard-nav__right">
-          <button class="btn btn--stamp" id="evaluateBtn" disabled>Next →</button>
+        <div class="landing-step">
+          <div class="landing-step-num">3</div>
+          <h3>Get instant feedback</h3>
+          <p>Receive AI-graded scores, skill gaps, and live-matched job openings within seconds.</p>
         </div>
       </div>
-      <p class="intake__hint" id="liveSourcesHint" style="text-align:right;margin-top:8px;">0 of 5 sources connected — connect a platform to evaluate.</p>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- ===================== PROCESSING STATE ===================== -->
-  <section class="processing" id="processing" hidden>
-    <div class="processing__header">
-      <div class="processing__stampring"></div>
-      <h3 class="processing__title">Auditing Candidate Portfolio</h3>
-      <p class="processing__line" id="processingLine">Initializing evaluation pipeline…</p>
-    </div>
-    <div class="pipeline-container" id="pipelineContainer">
-      <!-- Dynamic animated pipeline stages generated via JS -->
-    </div>
-  </section>
-
-  <!-- ===================== ERROR STATE ===================== -->
-  <section class="errorcard" id="errorCard" hidden>
-    <div class="errorcard__tab">RETURNED TO SENDER</div>
-    <p id="errorMessage">Something went wrong.</p>
-    <button class="btn" id="errorRetry" type="button">Try again</button>
-  </section>
-
-  <!-- ===================== RESULTS ===================== -->
-  <section class="results" id="results" hidden>
-
-    <!-- Stamp Verdict -->
-    <div class="stamp-zone">
-      <div class="stamp" id="stamp">
-        <span id="stampText">PENDING</span>
-      </div>
-      <p class="stamp-zone__reason" id="verdictReason"></p>
-    </div>
-
-    <!-- Dynamic Platform Results Navigation Tabs -->
-    <div class="platform-tabs" id="dynamicResultsTabs">
-      <!-- Generated via JS based on connected platforms -->
-    </div>
-
-    <!-- 1. COMPOSITE OVERVIEW VIEW -->
-    <div class="platform-view" id="viewComposite">
-      <div class="grid grid--two">
-        <div class="card">
-          <div class="card__tab">COMPOSITE PORTFOLIO SCORE</div>
-          <div class="dial-wrap">
-            <svg viewBox="0 0 200 120" class="dial">
-              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#d8cba4" stroke-width="14" stroke-linecap="round"/>
-              <path id="dialFill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#3D6B4F" stroke-width="14" stroke-linecap="round"
-                    stroke-dasharray="251" stroke-dashoffset="251"/>
-            </svg>
-            <div class="dial-number" id="scoreNumber">0</div>
-            <div class="dial-label">/ 100</div>
-          </div>
+    <!-- ── Get Started (functional entry) ── -->
+    <section class="landing-get-started" id="get-started">
+      <div class="auth-card card">
+        <div class="text-center mb-6">
+          <h2 class="text-2xl font-bold">Get started</h2>
+          <p>Free, no password required.</p>
         </div>
 
-        <!-- Transparent Sub-Score Contribution Bars -->
-        <div class="card">
-          <div class="card__tab">SUB-SCORE TRANSPARENCY BREAKDOWN</div>
-          <div class="subscore-bars" id="subscoreBarsContainer">
-            <!-- Dynamic Horizontal Progress Bars per platform -->
-          </div>
+        <div id="returning-user" class="hidden text-center mb-6">
+          <p>Welcome back, <strong id="returning-user-name"></strong>!</p>
+          <button type="button" class="btn btn-primary w-full" id="continue-btn">Continue</button>
+          <button type="button" class="btn btn-ghost w-full mt-2" id="switch-user-btn">Not you? Switch identity</button>
         </div>
+
+        <form id="form-identity">
+          <div class="form-group">
+            <label class="form-label">I am a...</label>
+            <div class="role-toggle">
+              <label class="role-option">
+                <input type="radio" name="identity-role" value="candidate" checked>
+                <span>🎯 Candidate</span>
+                <small>Analyze my resume &amp; find jobs</small>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="identity-role" value="recruiter">
+                <span>🏢 Recruiter</span>
+                <small>Post jobs &amp; search candidates</small>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full name</label>
+            <input type="text" id="identity-name" class="form-control" placeholder="John Doe" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email address (optional)</label>
+            <input type="email" id="identity-email" class="form-control" placeholder="john@example.com" autocomplete="email">
+            <small class="form-hint">Used to keep your saved profile and history consistent across visits.</small>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Continue</button>
+        </form>
       </div>
-    </div>
+    </section>
 
-    <!-- DYNAMIC DETAIL VIEWS (Resume, GitHub, LinkedIn, Tableau, Power BI, Recommendations) -->
-    <div id="dynamicDetailViewsContainer"></div>
+    <footer class="landing-footer">
+      <p>SMARRTIF CV Analyzer — built for demonstration purposes.</p>
+    </footer>
+  </div>
 
-    <!-- Meta / evidence tag -->
-    <div class="evidence" id="evidenceTag"></div>
+  <script>
+    function enterApp(userId, name, email, role) {
+      localStorage.setItem('smarrtif_user_id', userId);
+      localStorage.setItem('smarrtif_user_name', name);
+      localStorage.setItem('smarrtif_user_email', email || '');
+      localStorage.setItem('smarrtif_user_role', role);
+      window.location.href = role === 'recruiter' ? 'recruiter.html' : 'dashboard.html';
+    }
 
-    <button class="btn btn--ghost" id="startOverBtn" type="button">Screen another candidate portfolio</button>
-  </section>
+    document.getElementById('form-identity').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('identity-name').value.trim();
+      const email = document.getElementById('identity-email').value.trim();
+      const role = document.querySelector('input[name="identity-role"]:checked').value;
+      if (!name) return;
+      const userId = email ? email.toLowerCase() : 'guest-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      enterApp(userId, name, email, role);
+    });
 
-</div>
-
-<footer class="footer" id="dynamicFooter">
-  SMARRTIF CV Analyzer v2.0 — Multi-Platform Portfolio Evaluation Engine.
-</footer>
-
-<script src="script.js"></script>
+    (function checkReturningUser() {
+      const existingId = localStorage.getItem('smarrtif_user_id');
+      const existingName = localStorage.getItem('smarrtif_user_name');
+      if (existingId && existingName) {
+        document.getElementById('returning-user').classList.remove('hidden');
+        document.getElementById('returning-user-name').textContent = existingName;
+        document.getElementById('continue-btn').addEventListener('click', function () {
+          const role = localStorage.getItem('smarrtif_user_role') || 'candidate';
+          window.location.href = role === 'recruiter' ? 'recruiter.html' : 'dashboard.html';
+        });
+        document.getElementById('switch-user-btn').addEventListener('click', function () {
+          localStorage.removeItem('smarrtif_user_id');
+          localStorage.removeItem('smarrtif_user_name');
+          localStorage.removeItem('smarrtif_user_email');
+          localStorage.removeItem('smarrtif_user_role');
+          document.getElementById('returning-user').classList.add('hidden');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

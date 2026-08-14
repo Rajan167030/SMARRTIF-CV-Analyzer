@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      # Frontend is same-origin behind nginx's /api proxy in this compose setup,
+      # but keep FLASK_DEBUG/CORS_ORIGINS overridable via backend/.env.
+      - PORT=5000
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

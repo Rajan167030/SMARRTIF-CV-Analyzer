@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter Panel — SMARRTIF CV Analyzer</title>
+  <meta name="description" content="SMARRTIF Recruiter Panel — post job openings that appear directly to candidates on the platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Identity guard: runs before the page paints. Only recruiter identities belong here.
+    if (!localStorage.getItem('smarrtif_user_id')) {
+      window.location.replace('index.html');
+    } else if (localStorage.getItem('smarrtif_user_role') !== 'recruiter') {
+      window.location.replace('dashboard.html');
+    }
+  </script>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar Navigation ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          SMARRTIF
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-title">Recruiter Panel</div>
+          <button class="nav-link active" data-target="post-job" onclick="navigate('post-job')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Post a Job
+          </button>
+          <button class="nav-link" data-target="my-jobs" onclick="navigate('my-jobs')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            My Postings
+          </button>
+          <button class="nav-link" data-target="candidate-search" onclick="navigate('candidate-search')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            🔍 Candidate Search
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="user-avatar-letter">R</div>
+          <div class="user-info">
+            <div class="user-name" id="user-display-name">Recruiter</div>
+            <div class="user-email" id="user-display-email"></div>
+          </div>
+        </div>
+        <button class="btn btn-outline w-full text-sm" onclick="handleSignOut()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Content Area ── -->
+    <main class="main-content">
+
+      <!-- ── POST A JOB ── -->
+      <section id="section-post-job" class="content-section active">
+        <h1 class="text-2xl font-bold mb-6">Post a New Job</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Job Details</span></div>
+          <div class="card-body">
+            <form id="form-post-job" onsubmit="submitJobPosting(event)">
+              <div class="grid-2 mb-4">
+                <div class="form-group">
+                  <label class="form-label">Job Title</label>
+                  <input type="text" class="form-control" id="job-title" placeholder="e.g. Senior Backend Engineer" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Company</label>
+                  <input type="text" class="form-control" id="job-company" placeholder="e.g. Acme Corp" required>
+                </div>
+              </div>
+              <div class="grid-2 mb-4">
+                <div class="form-group">
+                  <label class="form-label">Location</label>
+                  <input type="text" class="form-control" id="job-location" placeholder="e.g. Remote, Bengaluru">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Employment Type</label>
+                  <select class="form-control" id="job-employment-type">
+                    <option>Full-time</option>
+                    <option>Part-time</option>
+                    <option>Internship</option>
+                    <option>Contract</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2 mb-4">
+                <div class="form-group">
+                  <label class="form-label">Salary Range (optional)</label>
+                  <input type="text" class="form-control" id="job-salary" placeholder="e.g. ₹12-18 LPA">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Apply URL (optional)</label>
+                  <input type="url" class="form-control" id="job-apply-url" placeholder="https://...">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Required Skills (comma-separated)</label>
+                <input type="text" class="form-control" id="job-skills" placeholder="e.g. Python, Flask, MongoDB">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Job Description</label>
+                <textarea class="form-control" id="job-description" rows="5" placeholder="Responsibilities, requirements, what makes this role great..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Post Job — Visible to Candidates
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MY POSTINGS ── -->
+      <section id="section-my-jobs" class="content-section">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">My Job Postings</h1>
+            <p class="text-sm text-muted mt-2">Manage the openings you've posted to the platform.</p>
+          </div>
+          <button class="btn btn-outline" onclick="loadMyJobs()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="my-jobs-list">
+          <div class="card"><div class="card-body empty-state"><p>Loading your postings...</p></div></div>
+        </div>
+      </section>
+
+      <!-- ── CANDIDATE SEARCH (shared with dashboard) ── -->
+      <section id="section-candidate-search" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">🔍 Pinecone Semantic Candidate Search</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Match a Job Description against Saved Candidate Profiles</span></div>
+          <div class="card-body">
+            <form onsubmit="searchCandidates(event)">
+              <div class="form-group">
+                <label class="form-label">Target Job Description / Skill Requirements</label>
+                <textarea class="form-control" id="candidate-jd" rows="4" placeholder="e.g. Looking for a Senior Backend Engineer with Python, Flask, MongoDB, and Pinecone vector search experience..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Max Candidates (Top K)</label>
+                <input type="number" class="form-control" id="candidate-topk" value="5" min="1" max="20" style="max-width:140px">
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Search Candidates
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="candidate-search-result"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── Loading Overlay ── -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <p id="loading-text">Working...</p>
+  </div>
+
+  <!-- ── Toast Notifications Container ── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/recruiter.js"></script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SMARRTIF CV Analyzer</title>
+  <meta name="description" content="SMARRTIF CV Analyzer — AI-powered Multi-Platform Scoring, Candidate Comparison, AI Resume Builder, Pinecone Vector Search, and Smart Job Matching.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Identity guard: runs before the page paints so a visitor who hasn't
+    // entered a name yet (or a recruiter identity, which belongs on the
+    // recruiter panel) never sees candidate dashboard content, even for a flash.
+    if (!localStorage.getItem('smarrtif_user_id')) {
+      window.location.replace('index.html');
+    } else if (localStorage.getItem('smarrtif_user_role') === 'recruiter') {
+      window.location.replace('recruiter.html');
+    }
+  </script>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar Navigation ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          SMARRTIF
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Core Platform Analysis -->
+        <div class="nav-group">
+          <div class="nav-group-title">Platform Analysis</div>
+          <button class="nav-link active" data-target="overview" onclick="navigate('overview')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </button>
+          <button class="nav-link" data-target="resume" onclick="navigate('resume')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Resume
+            <span class="badge badge-neutral" id="nav-badge-resume" style="margin-left:auto;display:none">✓</span>
+          </button>
+          <button class="nav-link" data-target="github" onclick="navigate('github')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+            <span class="badge badge-neutral" id="nav-badge-github" style="margin-left:auto;display:none">✓</span>
+          </button>
+          <button class="nav-link" data-target="linkedin" onclick="navigate('linkedin')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+            <span class="badge badge-neutral" id="nav-badge-linkedin" style="margin-left:auto;display:none">✓</span>
+          </button>
+          <button class="nav-link" data-target="tableau" onclick="navigate('tableau')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Tableau
+            <span class="badge badge-neutral" id="nav-badge-tableau" style="margin-left:auto;display:none">✓</span>
+          </button>
+          <button class="nav-link" data-target="powerbi" onclick="navigate('powerbi')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="18"/><rect x="9" y="8" width="6" height="13"/><rect x="16" y="12" width="6" height="9"/></svg>
+            Power BI
+            <span class="badge badge-neutral" id="nav-badge-powerbi" style="margin-left:auto;display:none">✓</span>
+          </button>
+        </div>
+
+        <!-- AI Tools & Comparisons -->
+        <div class="nav-group">
+          <div class="nav-group-title">AI Studio</div>
+          <button class="nav-link" data-target="resume-builder" onclick="navigate('resume-builder')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            🎨 AI Resume Builder
+          </button>
+          <button class="nav-link" data-target="compare-github" onclick="navigate('compare-github')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            🔬 Compare GitHub
+          </button>
+          <button class="nav-link" data-target="compare-resume" onclick="navigate('compare-resume')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            📄 Compare Resumes
+          </button>
+        </div>
+
+        <!-- Vector Search & Matching -->
+        <div class="nav-group">
+          <div class="nav-group-title">Discovery & Career</div>
+          <button class="nav-link" data-target="candidate-search" onclick="navigate('candidate-search')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            🔍 Candidate Search (HR)
+          </button>
+          <button class="nav-link" data-target="platform-jobs" onclick="navigate('platform-jobs')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M9 5h6v2H9z"/></svg>
+            💼 Platform Jobs
+          </button>
+          <button class="nav-link" data-target="jobs" onclick="navigate('jobs')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Matched Opportunities
+          </button>
+          <button class="nav-link" data-target="job-search" onclick="navigate('job-search')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            🌐 Tavily Job Search
+          </button>
+          <button class="nav-link" data-target="profile" onclick="navigate('profile')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            My Saved Profile
+          </button>
+          <button class="nav-link" data-target="gaps" onclick="navigate('gaps')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Skill Gaps
+          </button>
+          <button class="nav-link" data-target="courses" onclick="navigate('courses')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Courses
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="user-avatar-letter">S</div>
+          <div class="user-info">
+            <div class="user-name" id="user-display-name">SMARRTIF Candidate</div>
+            <div class="user-email" id="user-display-email"></div>
+          </div>
+        </div>
+        <button class="btn btn-outline w-full text-sm" onclick="handleSignOut()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Content Area ── -->
+    <main class="main-content">
+
+      <!-- ── OVERVIEW SECTION ── -->
+      <section id="section-overview" class="content-section active">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">Candidate Executive Overview</h1>
+            <p class="text-sm text-muted mt-2">Connect your platforms to generate a unified multi-platform composite score.</p>
+          </div>
+          <button class="btn btn-primary" onclick="refreshCompositeScore()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh Score
+          </button>
+        </div>
+
+        <!-- Platform Tiles -->
+        <div class="platform-grid" id="platform-tiles"></div>
+
+        <!-- Composite Score Ring -->
+        <div class="composite-card mb-6">
+          <div class="composite-score-ring">
+            <svg viewBox="0 0 80 80" style="width:88px;height:88px;transform:rotate(-90deg)">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="var(--bg-4)" stroke-width="6"/>
+              <circle cx="40" cy="40" r="34" fill="none" stroke="var(--primary)" stroke-width="6"
+                stroke-dasharray="213.6" id="composite-ring-fill" stroke-dashoffset="213.6" stroke-linecap="round"/>
+            </svg>
+            <div class="composite-score-num" id="composite-score-val">--</div>
+          </div>
+          <div class="composite-info">
+            <h2>Composite Career Score</h2>
+            <p>Aggregated vector & rule scoring across Resume, GitHub, LinkedIn, Tableau, and Power BI.</p>
+            <div style="margin-top:0.625rem" id="composite-badge-container">
+              <span class="badge badge-neutral">Analyze platforms to activate calculation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-row">
+          <div class="metric-card">
+            <span class="metric-label">Platforms Linked</span>
+            <span class="metric-value" id="metric-connected">0 / 5</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Critical Red Flags</span>
+            <span class="metric-value danger" id="metric-critical">0</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Verified Strengths</span>
+            <span class="metric-value success" id="metric-strengths">0</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Knowledge Base Rules</span>
+            <span class="metric-value" id="metric-rules">0</span>
+          </div>
+        </div>
+
+        <!-- Strengths & Key Issues -->
+        <div class="analysis-layout">
+          <div class="card">
+            <div class="card-header">
+              <span class="font-semibold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--success)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Top Verified Strengths
+              </span>
+            </div>
+            <div class="card-body" id="overview-strengths">
+              <div class="empty-state"><p>Complete an analysis to see your strengths.</p></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="font-semibold flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--danger)"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Critical Action Items
+              </span>
+            </div>
+            <div class="card-body" id="overview-flaws">
+              <div class="empty-state"><p>Complete an analysis to uncover improvement areas.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RESUME SECTION ── -->
+      <section id="section-resume" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">Resume Analysis & RAG Grounding</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Upload PDF Resume</span></div>
+          <div class="card-body">
+            <form id="form-resume" onsubmit="analyzePlatform(event, 'resume')">
+              <div class="form-group">
+                <label class="form-label">Resume Document (PDF format, max 8MB)</label>
+                <input type="file" class="form-control" id="resume-file" accept="application/pdf" required>
+                <p class="form-hint">Groq RAG pipeline will parse text, measure ATS compliance, extract skills, and store embeddings in Pinecone.</p>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Analyze Resume PDF
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="result-resume"></div>
+      </section>
+
+      <!-- ── GITHUB SECTION ── -->
+      <section id="section-github" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">GitHub Developer Portfolio Evaluation</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">GitHub Profile Analysis</span></div>
+          <div class="card-body">
+            <form id="form-github" onsubmit="analyzePlatform(event, 'github')">
+              <div class="form-group">
+                <label class="form-label">GitHub Username</label>
+                <input type="text" class="form-control" id="github-username" placeholder="e.g. torvalds" required>
+                <p class="form-hint">Parses public repositories, commit patterns, star metrics, language diversity, and README quality.</p>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Analyze GitHub Profile
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="result-github"></div>
+      </section>
+
+      <!-- ── LINKEDIN SECTION ── -->
+      <section id="section-linkedin" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">LinkedIn Profile Audit</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Upload LinkedIn Export PDF</span></div>
+          <div class="card-body">
+            <form id="form-linkedin" onsubmit="analyzePlatform(event, 'linkedin')">
+              <div class="form-group">
+                <label class="form-label">LinkedIn PDF Document</label>
+                <input type="file" class="form-control" id="linkedin-file" accept="application/pdf" required>
+                <p class="form-hint">Evaluates executive summary completeness, headline impact, experience detail, and recruiter alignment.</p>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Analyze LinkedIn PDF
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="result-linkedin"></div>
+      </section>
+
+      <!-- ── TABLEAU SECTION ── -->
+      <section id="section-tableau" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">Tableau Public BI Portfolio</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Tableau Public Integration</span></div>
+          <div class="card-body">
+            <form id="form-tableau" onsubmit="analyzePlatform(event, 'tableau')">
+              <div class="form-group">
+                <label class="form-label">Tableau Public Username</label>
+                <input type="text" class="form-control" id="tableau-username" placeholder="your_tableau_username" required>
+                <p class="form-hint">Fetches real profile data via Tableau REST API to evaluate viz counts, total views, and dashboard quality.</p>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Analyze Tableau Public
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="result-tableau"></div>
+      </section>
+
+      <!-- ── POWER BI SECTION ── -->
+      <section id="section-powerbi" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">Power BI Workspace Audit</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Power BI Environment Data</span></div>
+          <div class="card-body">
+            <form id="form-powerbi" onsubmit="analyzePlatform(event, 'powerbi')">
+              <div class="form-group">
+                <label class="form-label">Workspace Name / ID</label>
+                <input type="text" class="form-control" id="powerbi-workspace" placeholder="e.g. Finance_Analytics_Workspace" required>
+                <p class="form-hint">Evaluates enterprise BI practice, DAX complexity, RLS security implementation, and report design.</p>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Analyze Power BI Workspace
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="result-powerbi"></div>
+      </section>
+
+      <!-- ── AI RESUME BUILDER SECTION ── -->
+      <section id="section-resume-builder" class="content-section">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">🎨 AI Resume Builder & Template Studio</h1>
+            <p class="text-sm text-muted mt-2">Generate a print-ready, ATS-perfect HTML resume auto-filled with all parsed skills, experience, and links.</p>
+          </div>
+        </div>
+
+        <div id="builder-status" class="mb-6"></div>
+
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Step 1: Choose a Professional Template</span></div>
+          <div class="card-body">
+            <div id="template-picker"></div>
+          </div>
+        </div>
+
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Step 2: Generate & Preview</span></div>
+          <div class="card-body flex items-center justify-between">
+            <div>
+              <div style="font-weight:600;color:var(--text)">Groq AI Engine</div>
+              <div style="font-size:.8rem;color:var(--text-2)">Will embed all extracted profile elements into your chosen style.</div>
+            </div>
+            <button class="btn btn-primary" id="build-resume-btn" onclick="buildResume()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Generate HTML Resume
+            </button>
+          </div>
+        </div>
+
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Or: Use Your Own Template</span></div>
+          <div class="card-body">
+            <p style="font-size:.8125rem;color:var(--text-2);margin-bottom:1rem">
+              Have a resume design you like? Upload it as a PDF or an image (photo/screenshot) — we'll replicate its
+              visual style and fill it entirely with your own analyzed profile data. You don't need to do anything else.
+            </p>
+            <div class="form-group">
+              <label class="form-label">Reference Template (PDF, PNG, JPG, or WEBP — max 8MB)</label>
+              <input type="file" class="form-control" id="custom-template-file" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif">
+            </div>
+            <button class="btn btn-outline" id="build-custom-resume-btn" onclick="buildCustomResume()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Generate From My Template
+            </button>
+          </div>
+        </div>
+
+        <div id="build-result"></div>
+      </section>
+
+      <!-- ── COMPARE GITHUB SECTION ── -->
+      <section id="section-compare-github" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">🔬 Side-by-Side GitHub Developer Comparison</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Compare Two Developer Profiles</span></div>
+          <div class="card-body">
+            <form onsubmit="compareGithub(event)">
+              <div class="grid-2 mb-4">
+                <div class="form-group">
+                  <label class="form-label">Developer A (Username)</label>
+                  <input type="text" class="form-control" id="compare-gh-a" placeholder="e.g. torvalds" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Developer B (Username)</label>
+                  <input type="text" class="form-control" id="compare-gh-b" placeholder="e.g. gaearon" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                Compare Profiles Side-by-Side
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="compare-github-result"></div>
+      </section>
+
+      <!-- ── COMPARE RESUMES SECTION ── -->
+      <section id="section-compare-resume" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">📄 Side-by-Side Resume Comparison</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Upload Two Resumes for AI Comparison</span></div>
+          <div class="card-body">
+            <form onsubmit="compareResume(event)">
+              <div class="grid-2 mb-4">
+                <div class="form-group">
+                  <label class="form-label">Candidate A (Resume PDF)</label>
+                  <input type="file" class="form-control" id="compare-resume-a" accept="application/pdf" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Candidate B (Resume PDF)</label>
+                  <input type="file" class="form-control" id="compare-resume-b" accept="application/pdf" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                Run AI Resume Comparison
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="compare-resume-result"></div>
+      </section>
+
+      <!-- ── HR CANDIDATE SEARCH (PINECONE) ── -->
+      <section id="section-candidate-search" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">🔍 Pinecone Semantic Candidate Search (HR Tool)</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Match Job Description against Pinecone Vector Database</span></div>
+          <div class="card-body">
+            <form onsubmit="searchCandidates(event)">
+              <div class="form-group">
+                <label class="form-label">Target Job Description / Skill Requirements</label>
+                <textarea class="form-control" id="candidate-jd" rows="4" placeholder="e.g. Looking for a Senior Backend Engineer with Python, Flask, MongoDB, and Pinecone vector search experience..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Max Candidates (Top K)</label>
+                <input type="number" class="form-control" id="candidate-topk" value="5" min="1" max="20" style="max-width:140px">
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Search Pinecone Candidates
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="candidate-search-result"></div>
+      </section>
+
+      <!-- ── TAVILY JOB SEARCH ── -->
+      <section id="section-job-search" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">🌐 Tavily Live AI Job Search</h1>
+        <div class="card mb-6">
+          <div class="card-header"><span class="font-semibold">Search Web for Real-Time Openings based on your Profile</span></div>
+          <div class="card-body">
+            <form onsubmit="searchJobs(event)">
+              <div class="grid-2 mb-4">
+                <div class="form-group">
+                  <label class="form-label">Target Role</label>
+                  <input type="text" class="form-control" id="job-target-role" placeholder="e.g. Machine Learning Engineer">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Location</label>
+                  <input type="text" class="form-control" id="job-location" placeholder="e.g. remote, San Francisco, India">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Additional Keywords / Tech Stack (Optional)</label>
+                <input type="text" class="form-control" id="job-extra-text" placeholder="e.g. PyTorch, Kubernetes, FastAPI">
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Search Live Jobs with Tavily AI
+              </button>
+            </form>
+          </div>
+        </div>
+        <div id="job-search-result"></div>
+      </section>
+
+      <!-- ── SAVED PROFILE SECTION ── -->
+      <section id="section-profile" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">My Stored Candidate Profile</h1>
+        <div id="profile-content">
+          <div class="card">
+            <div class="card-body empty-state">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <p>Upload and analyze a resume first to populate and save your candidate profile.</p>
+              <button class="btn btn-primary mt-4" onclick="navigate('resume')">Go to Resume Analysis →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PLATFORM JOBS (recruiter-posted) ── -->
+      <section id="section-platform-jobs" class="content-section">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">💼 Platform Jobs</h1>
+            <p class="text-sm text-muted mt-2">Openings posted directly by recruiters on SMARRTIF.</p>
+          </div>
+          <button class="btn btn-primary" onclick="loadPlatformJobs()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="platform-jobs-container">
+          <div class="card"><div class="card-body empty-state"><p>Loading postings...</p></div></div>
+        </div>
+      </section>
+
+      <!-- ── JOB MATCHES SECTION ── -->
+      <section id="section-jobs" class="content-section">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">Matched Opportunities</h1>
+            <p class="text-sm text-muted mt-2">Curated opportunities matching your extracted resume signals.</p>
+          </div>
+          <button class="btn btn-primary" onclick="loadJobs()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Find Matches
+          </button>
+        </div>
+        <div id="jobs-container">
+          <div class="card"><div class="card-body empty-state"><p>Analyze your resume first to view job recommendations.</p></div></div>
+        </div>
+      </section>
+
+      <!-- ── SKILL GAPS SECTION ── -->
+      <section id="section-gaps" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">Skill Gap & Role Analysis</h1>
+        <div id="gaps-content">
+          <div class="card mb-6">
+            <div class="card-header"><span class="font-semibold">Target Job Role</span></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Target Role Title</label>
+                <input type="text" class="form-control" id="target-job" placeholder="e.g. Senior Data Scientist, Full Stack Engineer">
+              </div>
+              <button class="btn btn-primary" onclick="loadSkillGaps()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Analyze Gaps
+              </button>
+            </div>
+          </div>
+          <div id="gaps-result"></div>
+        </div>
+      </section>
+
+      <!-- ── COURSES SECTION ── -->
+      <section id="section-courses" class="content-section">
+        <h1 class="text-2xl font-bold mb-6">Recommended Upskilling Courses</h1>
+        <div id="courses-container" class="grid-2"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── Resume Preview Modal ── -->
+  <div class="modal-overlay" id="resume-preview-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="font-bold" id="preview-template-name" style="font-size:1.1rem;color:var(--text)">HTML Resume Preview</div>
+        <button class="btn btn-ghost btn-sm" onclick="closeResumePreview()">✕ Close</button>
+      </div>
+      <div class="modal-body" style="padding:0;background:#fff;height:70vh">
+        <iframe id="resume-iframe" style="width:100%;height:100%;border:none"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="downloadResumeHTML()">📥 Download HTML</button>
+        <button class="btn btn-primary" onclick="printResume()">🖨️ Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Loading Overlay ── -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <p id="loading-text">Processing request with Groq AI & RAG...</p>
+  </div>
+
+  <!-- ── Toast Notifications Container ── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

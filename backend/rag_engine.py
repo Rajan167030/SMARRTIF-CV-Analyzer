@@ -21,6 +21,30 @@ from sklearn.metrics.pairwise import cosine_similarity
 _DEFAULT_RESUME_KB = os.path.join(os.path.dirname(__file__), "knowledge_base", "resume_rules.json")
 _LEGACY_RESUME_KB = os.path.join(os.path.dirname(__file__), "knowledge_base.json")
 
+# Every RAGEngine instance uses the same embedding model (all-MiniLM-L6-v2).
+# This app creates 5 of them (one per platform) — without a shared cache each
+# one loads its own copy, multiplying both startup time and resident memory
+# by 5x for no benefit. logging.getLogger noise suppression also happens once here.
+_EMBEDDING_MODEL_CACHE: Dict[str, Any] = {}
+
+
+def _get_shared_embedding_model(model_name: str = "all-MiniLM-L6-v2"):
+    if model_name not in _EMBEDDING_MODEL_CACHE:
+        import importlib
+        import logging
+        logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
+
+        st_module = importlib.import_module("sentence_transformers")
+        SentenceTransformer = st_module.SentenceTransformer
+
+        hf_token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACEHUB_API_TOKEN")
+        if hf_token:
+            os.environ["HF_TOKEN"] = hf_token
+            os.environ["HUGGINGFACE_HUB_TOKEN"] = hf_token
+
+        _EMBEDDING_MODEL_CACHE[model_name] = SentenceTransformer(model_name)
+    return _EMBEDDING_MODEL_CACHE[model_name]
+
 
 class RAGEngine:
     def __init__(
@@ -68,20 +92,8 @@ class RAGEngine:
             # Check for cached .npy embeddings next to KB file
             npy_path = path_to_use.rsplit(".", 1)[0] + "_embeddings.npy"
             try:
-                import importlib
-                import logging
-                logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
-                
-                st_module = importlib.import_module("sentence_transformers")
-                SentenceTransformer = st_module.SentenceTransformer
-                
-                hf_token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACEHUB_API_TOKEN")
-                if hf_token:
-                    os.environ["HF_TOKEN"] = hf_token
-                    os.environ["HUGGINGFACE_HUB_TOKEN"] = hf_token
-                
-                self.embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
-                
+                self.embedding_model = _get_shared_embedding_model("all-MiniLM-L6-v2")
+
                 if os.path.exists(npy_path):
                     self.matrix = np.load(npy_path)
                 else:

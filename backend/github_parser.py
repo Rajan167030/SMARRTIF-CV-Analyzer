@@ -60,19 +60,81 @@ class ParsedGitHubProfile:
                 except Exception:
                     pass
 
-        # Red flag checks
-        self.red_flags = []
-        if self.total_repos > 0 and self.original_count == 0:
-            self.red_flags.append("Profile consists entirely of forked repositories with no original projects.")
+        # Security & Code Audit Signals
+        self.code_audit = {
+            "hardcoded_secrets_found": [],
+            "missing_tests": [],
+            "missing_licenses": [],
+            "code_smells": [],
+            "has_ci_cd": False,
+            "audited": False,
+        }
+
+        # Red flags — factual, deterministic signals used by both the scorer and the LLM prompt
+        self.red_flags: List[str] = []
         if self.total_repos == 0:
-            self.red_flags.append("Public GitHub profile has zero public repositories.")
-        if self.original_count > 0 and self.readme_completeness < 0.3:
-            self.red_flags.append("Majority of original repositories lack documentation/README files.")
-        if not self.recent_push and self.total_repos > 0:
-            self.red_flags.append("No public commit or repository push activity in the last 6 months.")
+            self.red_flags.append("No public repositories found.")
+        elif self.original_count == 0:
+            self.red_flags.append("Profile consists entirely of forked repositories.")
+        if not self.recent_push:
+            self.red_flags.append("No public commit or repository push activity in the last 180 days.")
+        if self.original_count > 0 and repos_with_readme == 0:
+            self.red_flags.append("None of the original repositories have a README.")
+
+    def run_security_code_audit(self, file_contents: Dict[str, str], repo_file_trees: Dict[str, List[str]]):
+        """
+        Scans top repository file trees and READMEs/code snippets for:
+        1. Hardcoded API keys / secrets regex pattern matches
+        2. Missing test suites (no tests/, spec/, __tests__ folders)
+        3. Missing LICENSE files
+        4. CI/CD workflow presence (.github/workflows)
+        """
+        SECRET_PATTERNS = {
+            "AWS Access Key": r"AKIA[0-9A-Z]{16}",
+            "Generic API Key": r"(?i)(api_key|apikey|secret_key|private_key)\s*[:=]\s*['\"][A-Za-z0-9_\-]{16,}['\"]",
+            "Hardcoded Password": r"(?i)(password|passwd|db_pass)\s*[:=]\s*['\"][^'\"]{6,}['\"]",
+            "JWT Token": r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}",
+            "MongoDB / DB Connection String": r"mongodb(\+srv)?://[^\s'\"]+",
+        }
+
+        for repo_name, files in repo_file_trees.items():
+            # Check for tests
+            has_test = any("test" in f.lower() or "spec" in f.lower() for f in files)
+            if not has_test:
+                self.code_audit["missing_tests"].append(repo_name)
+
+            # Check for license
+            has_license = any("license" in f.lower() or "copying" in f.lower() for f in files)
+            if not has_license:
+                self.code_audit["missing_licenses"].append(repo_name)
+
+            # Check CI/CD
+            if any(".github/workflows" in f or ".circleci" in f or "travis" in f for f in files):
+                self.code_audit["has_ci_cd"] = True
+
+        # Scan code/readme text snippets for hardcoded secrets
+        for file_path, content in file_contents.items():
+            for secret_type, pattern in SECRET_PATTERNS.items():
+                if re.search(pattern, content):
+                    self.code_audit["hardcoded_secrets_found"].append(f"{file_path}: Potential {secret_type}")
+
+        self.code_audit["audited"] = True
+
+        # Red flags check update
+        if self.code_audit["hardcoded_secrets_found"]:
+            self.red_flags.append("CRITICAL: Found potential hardcoded API keys/secrets in repository files!")
 
     def to_signal_block(self) -> str:
         """FACTUAL summary of measured GitHub profile signals for LLM prompt."""
+        if not self.code_audit["audited"]:
+            secrets_str = "Not scanned (no repository file tree available)"
+            tests_str = "Not scanned"
+            ci_str = "Not scanned"
+        else:
+            secrets_str = f"ALERT ({len(self.code_audit['hardcoded_secrets_found'])} detected)" if self.code_audit['hardcoded_secrets_found'] else "Clean (scanned, no hardcoded secrets detected)"
+            tests_str = f"Missing test suite in: {', '.join(self.code_audit['missing_tests'][:3])}" if self.code_audit['missing_tests'] else "Test suites present (scanned)"
+            ci_str = "YES (.github/workflows detected)" if self.code_audit["has_ci_cd"] else "NO (No CI/CD pipeline found)"
+
         lines = [
             f"GitHub Username: {self.username}",
             f"Total public repositories: {self.total_repos}",
@@ -82,6 +144,9 @@ class ParsedGitHubProfile:
             f"Primary languages detected: {', '.join(self.primary_languages[:5]) if self.primary_languages else 'None'}",
             f"README documentation ratio (top original repos): {int(self.readme_completeness * 100)}%",
             f"Recent activity in last 6 months: {'YES' if self.recent_push else 'NO'}",
+            f"SECURITY CODE AUDIT - Hardcoded Secrets: {secrets_str}",
+            f"SECURITY CODE AUDIT - Test Coverage: {tests_str}",
+            f"SECURITY CODE AUDIT - CI/CD Integration: {ci_str}",
             f"Red flags triggered: {'; '.join(self.red_flags) if self.red_flags else 'None'}",
         ]
         return "\n".join(lines)
@@ -145,8 +210,9 @@ def fetch_github_profile(username: str, token: Optional[str] = None) -> ParsedGi
     if repos_status != 200:
         repos_data = []
 
-    # 3. Readme excerpts for up to 5 top original repos
+    # 3. Readme excerpts + lightweight file-tree audit for up to 5 top original repos
     readmes = {}
+    repo_file_trees = {}
     original_repos = [r for r in repos_data if not r.get("fork", False)]
     for repo in original_repos[:5]:
         repo_name = repo.get("name")
@@ -165,12 +231,26 @@ def fetch_github_profile(username: str, token: Optional[str] = None) -> ParsedGi
             except Exception:
                 pass
 
-    return ParsedGitHubProfile(
+        default_branch = repo.get("default_branch") or "main"
+        tree_status, tree_data = make_request(
+            f"https://api.github.com/repos/{clean_username}/{repo_name}/git/trees/{default_branch}?recursive=1"
+        )
+        if tree_status == 200 and isinstance(tree_data, dict) and "tree" in tree_data:
+            repo_file_trees[repo_name] = [entry.get("path", "") for entry in tree_data["tree"] if entry.get("type") == "blob"]
+
+    parsed = ParsedGitHubProfile(
         username=clean_username,
         user_meta=user_meta,
         repos=repos_data,
         readmes=readmes
     )
+
+    if repo_file_trees:
+        # Secret scan runs only over README text we already downloaded (cheap, no extra API calls)
+        # rather than fetching arbitrary file contents, which would be expensive and rate-limit heavy.
+        parsed.run_security_code_audit(file_contents=readmes, repo_file_trees=repo_file_trees)
+
+    return parsed
 
 
 def evaluate_structured_github_score(parsed: ParsedGitHubProfile) -> int:

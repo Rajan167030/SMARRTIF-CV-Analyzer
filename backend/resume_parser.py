@@ -246,6 +246,22 @@ class ParsedResume:
         ]
         return "\n".join(lines)
 
+    def to_structure_description(self) -> str:
+        """
+        A content-FREE description of this document's structure/formatting style —
+        used when a resume is uploaded purely as a LAYOUT reference for the AI
+        Resume Builder. Deliberately excludes raw_text so personal details from
+        the reference document (someone else's name, employer, dates, etc.)
+        never leak into a different candidate's generated resume.
+        """
+        density = self.word_count / max(self.page_count, 1)
+        return "\n".join([
+            f"Reference document spans {self.page_count} page(s), ~{self.word_count} words total.",
+            f"Section headings appear in this order: {', '.join(self.sections_found) if self.sections_found else 'none clearly recognized'}.",
+            f"Bullet-point usage: {'yes, ' + str(self.bullet_count) + ' bullet lines' if self.bullet_count else 'no, prose-style paragraphs'}.",
+            f"Layout density: {'concise, generous whitespace' if density < 300 else 'dense, information-heavy'} (~{round(density)} words/page).",
+        ])
+
 
 # ---------------------------------------------------------------------------
 # MULTI-STRATEGY EXTRACTION PIPELINE
